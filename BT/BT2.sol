@@ -3,28 +3,44 @@ pragma solidity ^0.8.26;
 
 contract StudentData {
 
+    // Structure
     struct Student {
-        uint256 rollNo;
         string name;
-        uint8 age;
+        uint256 rollno;
     }
 
-    Student[] public students;
+    // Array
+    Student[] public studentarr;
 
-    // Function to add a new student record
-    function addStudent(uint256 _rollNo, string memory _name, uint8 _age) public {
-        students.push(Student(_rollNo, _name, _age));
+    // Add Student
+    function addStudent(string memory name, uint256 rollno) public {
+        for (uint i = 0; i < studentarr.length; i++) {
+            if (studentarr[i].rollno == rollno) {
+                revert("Student with this roll no already exists");
+            }
+        }
+        studentarr.push(Student(name, rollno));
     }
 
-    // Function to get total number of students
-    function getStudentCount() public view returns (uint256) {
-        return students.length;
+    // Get total number of students
+    function getStudentsLength() public view returns (uint) {
+        return studentarr.length;
     }
 
-    // Function to get details of a particular student by index
-    function getStudent(uint256 index) public view returns (uint256, string memory, uint8) {
-        require(index < students.length, "Invalid student index");
-        Student memory s = students[index];
-        return (s.rollNo, s.name, s.age);
+    // Display all students
+    function displayAllStudents() public view returns (Student[] memory) {
+        return studentarr;
     }
+
+    // Get a single student by index
+    function getStudentByIndex(uint idx) public view returns (Student memory) {
+        require(idx < studentarr.length, "index out of bound!");
+        return studentarr[idx];
+    }
+
+    // Fallback function
+    fallback() external payable { }
+
+    // Receive function
+    receive() external payable { }
 }
